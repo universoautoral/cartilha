@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Areia Branca Sustentável — Cartilha Digital Interativa</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Montserrat e Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            verdeEscuro: '#1B5E20',
+            verdeClaro: '#81C784',
+            azul: '#1976D2',
+            terroso: '#A1887F',
+            creme: '#F5F3E8',
+          },
+          fontFamily: {
+            titulo: ['Montserrat', 'sans-serif'],
+            corpo: ['Open Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #e8e5d8;
+      color: #1f2933;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-titulo {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .accordion-content.open {
+      max-height: 600px;
+    }
+    /* Custom scrollbar suave */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F3E8; }
+    ::-webkit-scrollbar-thumb { background: #81C784; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Cabeçalho Fixo Superior com Barra de Progresso e Menu Rápido -->
+  <header class="sticky top-0 z-40 bg-verdeEscuro text-white shadow-md">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-verdeClaro text-verdeEscuro font-titulo font-extrabold text-sm">AB</span>
+        <div>
+          <p class="font-titulo font-bold text-xs sm:text-sm leading-tight tracking-wide">AREIA BRANCA SUSTENTÁVEL</p>
+          <p id="header-page-indicator" class="text-[11px] text-verdeClaro font-semibold">Página 1 de 16 · Capa</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleMenuModal()" aria-label="Abrir índice de páginas" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-titulo font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Índice</span>
+        </button>
+      </div>
+    </div>
+    <!-- Barra de Progresso -->
+    <div class="w-full h-1.5 bg-black/25">
+      <div id="progress-bar" class="h-full bg-verdeClaro transition-all duration-300" style="width: 6.25%;"></div>
+    </div>
+  </header>
+
+  <!-- Container Principal (Formato Mobile-First / Cartilha Digital) -->
+  <main class="flex-1 w-full max-w-xl mx-auto px-3 sm:px-4 py-4 pb-24">
+
+    <!-- ==================== PÁGINA 01: CAPA ==================== -->
+    <section id="page-1" class="page-section active">
+      <div class="rounded-3xl bg-verdeEscuro text-white p-6 sm:p-8 shadow-xl border-4 border-verdeClaro/40 flex flex-col justify-between min-h-[76vh]">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-azul text-white font-titulo font-bold text-xs uppercase tracking-wider mb-4">
+            Cartilha Digital Interativa · Lauro de Freitas – BA
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-white mb-2">
+            AREIA BRANCA SUSTENTÁVEL
+          </h1>
+          <p class="font-titulo font-bold text-lg sm:text-xl text-verdeClaro mb-4">
+            Preservar hoje para transformar o amanhã.
+          </p>
+          <p class="text-sm sm:text-base text-creme/95 leading-relaxed mb-5">
+            Ecoinovação, Educação Ambiental e Responsabilidade Socioambiental.
+          </p>
+        </div>
+
+        <!-- Ilustração Territorial Estilizada (SVG representando Areia Branca, BA-535, área verde e comunidade) -->
+        <div class="my-4 rounded-2xl bg-creme p-3 shadow-inner border-2 border-verdeClaro">
+          <svg viewBox="0 0 400 205" class="w-full h-auto rounded-xl" role="img" aria-label="Ilustração estilizada do território de Areia Branca, Rodovia BA-535, áreas verdes e comunidade">
+            <!-- Céu -->
+            <rect width="400" height="205" fill="#E3F2FD"/>
+            <!-- Sol -->
+            <circle cx="345" cy="40" r="22" fill="#FBC02D"/>
+            <circle cx="345" cy="40" r="28" fill="#FBC02D" opacity="0.25"/>
+            <!-- Nuvens -->
+            <path d="M55 45 Q65 32 80 38 Q92 28 106 38 Q118 38 118 48 Q118 56 105 56 L58 56 Q48 56 48 49 Q48 44 55 45 Z" fill="#FFFFFF" opacity="0.9"/>
+            <!-- Colinas Verdes (Mata Atlântica / Entorno) -->
+            <path d="M0 130 Q85 75 185 120 Q285 70 400 115 L400 205 L0 205 Z" fill="#81C784"/>
+            <path d="M0 145 Q120 100 245 140 Q330 110 400 138 L400 205 L0 205 Z" fill="#2E7D32"/>
+            <!-- Rio / Nascente Azul -->
+            <path d="M25 145 Q80 160 65 182 Q52 198 95 205 L65 205 Q32 195 45 178 Q58 162 12 150 Z" fill="#1976D2"/>
+            <!-- Rodovia BA-535 (Parafuso) -->
+            <path d="M0 105 Q190 120 400 88 L400 106 Q190 138 0 123 Z" fill="#455A64"/>
+            <path d="M0 114 Q190 129 400 97" stroke="#FFD54F" stroke-width="2" stroke-dasharray="10,8" fill="none"/>
+            <!-- Placa BA-535 -->
+            <rect x="172" y="84" width="54" height="18" rx="4" fill="#1976D2" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="199" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="8.5" font-weight="bold">BA-535</text>
+            <!-- Casas da Comunidade de Areia Branca -->
+            <g transform="translate(125,138)">
+              <rect x="0" y="12" width="32" height="22" rx="2" fill="#FFF8E1"/>
+              <polygon points="-3,12 16,0 35,12" fill="#A1887F"/>
+              <rect x="12" y="20" width="8" height="14" fill="#1B5E20"/>
+            </g>
+            <g transform="translate(172,146)">
+              <rect x="0" y="12" width="36" height="24" rx="2" fill="#FFFFFF"/>
+              <polygon points="-3,12 18,0 39,12" fill="#8D6E63"/>
+              <rect x="7" y="18" width="7" height="7" fill="#1976D2"/>
+              <rect x="21" y="18" width="8" height="16" fill="#1B5E20"/>
+            </g>
+            <g transform="translate(224,136)">
+              <rect x="0" y="12" width="30" height="22" rx="2" fill="#FFF8E1"/>
+              <polygon points="-3,12 15,0 33,12" fill="#A1887F"/>
+              <rect x="11" y="20" width="8" height="14" fill="#1976D2"/>
+            </g>
+            <!-- Árvores -->
+            <g transform="translate(95,125)">
+              <rect x="8" y="18" width="4" height="14" fill="#5D4037"/>
+              <circle cx="10" cy="14" r="11" fill="#1B5E20"/>
+            </g>
+            <g transform="translate(278,128)">
+              <rect x="8" y="18" width="4" height="14" fill="#5D4037"/>
+              <circle cx="10" cy="14" r="12" fill="#1B5E20"/>
+            </g>
+            <g transform="translate(320,140)">
+              <rect x="8" y="18" width="4" height="14" fill="#5D4037"/>
+              <circle cx="10" cy="13" r="11" fill="#388E3C"/>
+            </g>
+            <!-- Legenda integrada -->
+            <rect x="85" y="180" width="230" height="19" rx="9.5" fill="#1B5E20"/>
+            <text x="200" y="193" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="9" font-weight="bold">Comunidade de Areia Branca · Natureza &amp; Vida</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3 mt-2">
+          <div class="rounded-2xl bg-terroso/30 border border-terroso px-4 py-2.5 text-center">
+            <p class="font-titulo font-bold text-sm text-creme">“Pequenas atitudes, grandes transformações.”</p>
+          </div>
+          <button onclick="goToPage(2)" class="w-full py-4 px-5 rounded-2xl bg-verdeClaro hover:bg-green-300 text-verdeEscuro font-titulo font-extrabold text-base shadow-lg active:scale-98 transition flex items-center justify-center gap-2">
+            <span>Começar Leitura Interativa</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 02: APRESENTAÇÃO ==================== -->
+    <section id="page-2" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-azul/10 text-azul font-titulo font-bold text-xs uppercase">Página 02 · Boas-vindas</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Apresentação</h2>
+        </div>
+
+        <p class="text-base leading-relaxed">
+          Esta cartilha foi desenvolvida para incentivar a conscientização ambiental na comunidade de <strong>Areia Branca</strong>, promovendo a participação dos moradores, trabalhadores e empresas na construção de um território mais saudável, sustentável e socialmente responsável.
+        </p>
+
+        <div class="rounded-2xl bg-white p-4 border-l-4 border-verdeEscuro shadow-sm">
+          <p class="text-xs font-titulo font-bold uppercase text-verdeEscuro mb-1">Frase de destaque</p>
+          <p class="font-titulo font-bold text-base text-gray-800">“O futuro da nossa comunidade começa com as atitudes de hoje.”</p>
+        </div>
+
+        <!-- Botão Interativo: Por que esta cartilha importa para você? -->
+        <div class="pt-1">
+          <button onclick="toggleAccordion('acc-p2')" class="w-full p-4 rounded-2xl bg-azul hover:bg-blue-700 text-white font-titulo font-bold text-sm sm:text-base shadow transition flex items-center justify-between gap-3">
+            <span>💡 Por que esta cartilha importa para você?</span>
+            <span id="icon-acc-p2" class="text-xl font-bold">+</span>
+          </button>
+          <div id="acc-p2" class="accordion-content bg-white rounded-b-2xl border-x border-b border-azul/20 px-4">
+            <div class="py-4 space-y-3 text-sm">
+              <div class="p-3 rounded-xl bg-creme">
+                <p class="font-titulo font-bold text-verdeEscuro">🏡 Se você é Morador(a):</p>
+                <p class="mt-1">Ajuda a proteger a saúde da sua família, cuidar das ruas, nascentes e áreas verdes, e conhecer seus direitos ambientais.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-creme">
+                <p class="font-titulo font-bold text-azul">👷 Se você é Trabalhador(a):</p>
+                <p class="mt-1">Orienta sobre segurança, prevenção de riscos no ambiente de trabalho e práticas que reduzem desperdícios e poluição.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-creme">
+                <p class="font-titulo font-bold text-amber-900">🏭 Se você representa uma Empresa Local:</p>
+                <p class="mt-1">Fortalece a transparência, a produção mais limpa e o diálogo respeitoso com a vizinhança de Areia Branca.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 03: CONHECENDO NOSSO TERRITÓRIO ==================== -->
+    <section id="page-3" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs uppercase">Página 03 · Identidade Local</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Conhecendo nosso território</h2>
+        </div>
+
+        <p class="text-base leading-relaxed">
+          Localizada no entorno da Rodovia Parafuso (BA-535), em <strong>Lauro de Freitas – BA</strong>, a comunidade de Areia Branca reúne natureza, história, cultura popular e trabalho. Valorizar nosso bairro é cuidar de quem vive aqui e dos recursos naturais que sustentam nossa vida.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl bg-white border border-verdeClaro shadow-sm">
+            <p class="font-titulo font-bold text-verdeEscuro text-sm">🌳 Recursos Naturais</p>
+            <p class="text-xs mt-1 text-gray-700">Áreas verdes, solo fértil, fauna silvestre, nascentes e córregos que refrescam e equilibram o clima.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-terroso shadow-sm">
+            <p class="font-titulo font-bold text-amber-900 text-sm">🤝 Saberes &amp; História</p>
+            <p class="text-xs mt-1 text-gray-700">A memória dos moradores antigos, o cultivo de plantas medicinais, a solidariedade entre vizinhos e a cultura local.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-azul/40 shadow-sm">
+            <p class="font-titulo font-bold text-azul text-sm">⚙️ Economia Local</p>
+            <p class="text-xs mt-1 text-gray-700">Comércio de bairro, serviços, logística, indústria e atividade minerária que demandam convivência responsável.</p>
+          </div>
+        </div>
+
+        <!-- Botão Interativo de Reflexão -->
+        <div class="rounded-2xl bg-white p-4 border-2 border-terroso space-y-3">
+          <p class="font-titulo font-bold text-sm text-amber-900">💭 Reflexão Comunitária:</p>
+          <p class="font-titulo font-extrabold text-base text-verdeEscuro">“Que comunidade queremos deixar para as próximas gerações?”</p>
+          <button onclick="toggleAccordion('acc-p3')" class="w-full py-3 px-4 rounded-xl bg-verdeEscuro hover:bg-green-900 text-white font-titulo font-bold text-sm transition">
+            ✍️ Abrir mural de reflexão e registrar minha visão
+          </button>
+
+          <div id="acc-p3" class="accordion-content">
+            <div class="pt-3 space-y-3">
+              <p class="text-xs text-gray-600">Escreva abaixo o que você deseja para o futuro de Areia Branca e veja as vozes da comunidade:</p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="input-reflexao-p3" type="text" maxlength="140" placeholder="Ex.: Ruas arborizadas, ar limpo e rios vivos..." class="flex-1 px-3 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-verdeEscuro">
+                <button onclick="adicionarReflexao()" class="px-4 py-2.5 rounded-xl bg-azul text-white font-titulo font-bold text-xs hover:bg-blue-700 transition">Publicar</button>
+              </div>
+              <ul id="lista-reflexoes-p3" class="space-y-2 text-xs">
+                <li class="p-2.5 rounded-xl bg-creme border-l-4 border-verdeEscuro">🌱 “Uma Areia Branca com ar puro, sombra de árvores e crianças brincando com saúde.” — <em>Morador(a) local</em></li>
+                <li class="p-2.5 rounded-xl bg-creme border-l-4 border-azul">💧 “Nascentes protegidas, coleta de lixo funcionando e respeito entre empresas e famílias.” — <em>Liderança comunitária</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 04: CONHECENDO OS DESAFIOS AMBIENTAIS ==================== -->
+    <section id="page-4" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-terroso/25 text-amber-950 font-titulo font-bold text-xs uppercase">Página 04 · Prevenção e Saúde</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Conhecendo os desafios ambientais</h2>
+        </div>
+
+        <p class="text-sm sm:text-base leading-relaxed">
+          Toque em cada desafio associado às atividades de mineração, industriais e logísticas para saber <strong>como identificar</strong> e <strong>como prevenir</strong>:
+        </p>
+
+        <div class="space-y-2.5" id="desafios-container">
+          <!-- Item 1 -->
+          <button onclick="openDetailModal('Poluição do Ar e da Água', 'Como identificar: Fumaça escura, odores fortes, espuma, óleo ou alteração na cor e cheiro da água de córregos e valas.', 'Como prevenir e proteger sua saúde: Não despejar óleo ou esgoto nas galerias pluviais; manter caixas d’água tampadas; acionar órgãos ambientais caso note lançamentos irregulares em rios ou no ar.')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-blue-50 border border-gray-200 shadow-sm flex items-center justify-between transition">
+            <span class="font-titulo font-bold text-sm text-gray-800">💨💧 Poluição do ar e da água</span>
+            <span class="px-2.5 py-1 rounded-lg bg-azul/10 text-azul font-titulo font-bold text-xs">Ver guia →</span>
+          </button>
+
+          <!-- Item 2 -->
+          <button onclick="openDetailModal('Degradação do Solo', 'Como identificar: Terrenos descobertos com valas de erosão, deslizamento de terra após chuvas ou solo endurecido sem vegetação.', 'Como prevenir e proteger sua saúde: Preservar a cobertura vegetal nos quintais e encostas; evitar cortes irregulares de barrancos; denunciar extração clandestina de areia ou terra.')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-gray-200 shadow-sm flex items-center justify-between transition">
+            <span class="font-titulo font-bold text-sm text-gray-800">🏜️ Degradação do solo</span>
+            <span class="px-2.5 py-1 rounded-lg bg-terroso/20 text-amber-950 font-titulo font-bold text-xs">Ver guia →</span>
+          </button>
+
+          <!-- Item 3 -->
+          <button onclick="openDetailModal('Supressão da Vegetação', 'Como identificar: Corte de árvores nativas sem autorização, queimadas em terrenos e redução de áreas verdes.', 'Como prevenir e proteger sua saúde: Proteger árvores existentes, realizar plantio de mudas nativas no bairro e nunca atear fogo em mato ou lixo.')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-green-50 border border-gray-200 shadow-sm flex items-center justify-between transition">
+            <span class="font-titulo font-bold text-sm text-gray-800">🪓 Supressão da vegetação</span>
+            <span class="px-2.5 py-1 rounded-lg bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs">Ver guia →</span>
+          </button>
+
+          <!-- Item 4 -->
+          <button onclick="openDetailModal('Geração de Resíduos', 'Como identificar: Acúmulo de entulho de construção, plásticos, pneus e lixo doméstico em esquinas, terrenos baldios ou margens de córregos.', 'Como prevenir e proteger sua saúde: Respeitar os dias e horários da coleta, separar materiais recicláveis e cobrar pontos adequados de entrega voluntária.')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-green-50 border border-gray-200 shadow-sm flex items-center justify-between transition">
+            <span class="font-titulo font-bold text-sm text-gray-800">🗑️ Geração de resíduos</span>
+            <span class="px-2.5 py-1 rounded-lg bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs">Ver guia →</span>
+          </button>
+
+          <!-- Item 5 -->
+          <button onclick="openDetailModal('Poeira e Poluição Sonora', 'Como identificar: Poeira mineral em suspensão pelo tráfego de caminhões e operações, além de barulho intenso e contínuo.', 'Como prevenir e proteger sua saúde: Limpar superfícies com pano úmido (evitando varrer a seco), hidratar-se bem, exigir das empresas umectação das vias e controle de ruídos dentro dos horários legais.')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-blue-50 border border-gray-200 shadow-sm flex items-center justify-between transition">
+            <span class="font-titulo font-bold text-sm text-gray-800">🌫️🔊 Poeira e poluição sonora</span>
+            <span class="px-2.5 py-1 rounded-lg bg-azul/10 text-azul font-titulo font-bold text-xs">Ver guia →</span>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-gray-600 italic">
+          Nota: Os possíveis impactos apresentados são educativos para prevenção e não constituem diagnóstico técnico comprovado sem perícia de campo.
+        </p>
+
+        <div class="rounded-2xl bg-verdeEscuro text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Conhecer os riscos ambientais é o primeiro passo para prevenir impactos.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 05: O QUE É SUSTENTABILIDADE? ==================== -->
+    <section id="page-5" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs uppercase">Página 05 · Conceito Essencial</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">O que é sustentabilidade?</h2>
+        </div>
+
+        <p class="text-base leading-relaxed">
+          Sustentabilidade significa utilizar os recursos naturais de maneira responsável, atendendo às necessidades atuais <strong>sem comprometer as futuras gerações</strong>.
+        </p>
+
+        <div>
+          <p class="font-titulo font-bold text-xs uppercase text-gray-600 mb-2">Toque nas 3 dimensões para explorar:</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="selecionarDimensao('ambiental')" id="btn-dim-ambiental" class="p-3 rounded-2xl bg-verdeEscuro text-white font-titulo font-bold text-xs sm:text-sm text-center shadow transition">
+              🌿 Ambiental
+            </button>
+            <button onclick="selecionarDimensao('social')" id="btn-dim-social" class="p-3 rounded-2xl bg-white text-azul border border-azul font-titulo font-bold text-xs sm:text-sm text-center transition">
+              🤝 Social
+            </button>
+            <button onclick="selecionarDimensao('economica')" id="btn-dim-economica" class="p-3 rounded-2xl bg-white text-amber-900 border border-terroso font-titulo font-bold text-xs sm:text-sm text-center transition">
+              💼 Econômica
+            </button>
+          </div>
+          <div id="box-dimensao" class="mt-3 p-4 rounded-2xl bg-white border-l-4 border-verdeEscuro shadow-sm text-sm">
+            <p class="font-titulo font-bold text-verdeEscuro">Dimensão Ambiental: Preservar a natureza</p>
+            <p class="mt-1 text-gray-700">Proteger nascentes, árvores, solo e qualidade do ar, evitando o desperdício de recursos naturais e a poluição.</p>
+          </div>
+        </div>
+
+        <!-- Botão Interativo: O que É vs. O que NÃO É Sustentabilidade -->
+        <div class="rounded-2xl bg-white p-4 border border-gray-200 space-y-3">
+          <button onclick="toggleAccordion('acc-p5')" class="w-full py-3 px-4 rounded-xl bg-azul hover:bg-blue-700 text-white font-titulo font-bold text-sm transition flex items-center justify-between">
+            <span>⚖️ Comparador: O que É vs. O que NÃO É</span>
+            <span id="icon-acc-p5">+</span>
+          </button>
+          <div id="acc-p5" class="accordion-content">
+            <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-green-50 border border-verdeClaro">
+                <p class="font-titulo font-bold text-verdeEscuro mb-1.5">✅ O QUE É SUSTENTABILIDADE</p>
+                <ul class="space-y-1.5 text-gray-800">
+                  <li>• Equilibrar preservação ambiental, bem-estar social e economia justa.</li>
+                  <li>• Reduzir lixo, economizar água e reutilizar materiais.</li>
+                  <li>• Empresas transparentes que cumprem leis e dialogam com o bairro.</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-xl bg-red-50 border border-red-200">
+                <p class="font-titulo font-bold text-red-800 mb-1.5">❌ O QUE NÃO É SUSTENTABILIDADE</p>
+                <ul class="space-y-1.5 text-gray-800">
+                  <li>• Buscar lucro destruindo áreas verdes ou poluindo rios.</li>
+                  <li>• Jogar lixo em terrenos baldios achando que “não faz diferença”.</li>
+                  <li>• Fazer propaganda ecológica falsa sem ações reais.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 06: RESPONSABILIDADE SOCIOAMBIENTAL ==================== -->
+    <section id="page-6" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-azul/10 text-azul font-titulo font-bold text-xs uppercase">Página 06 · Compromisso Mútuo</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Responsabilidade socioambiental</h2>
+        </div>
+
+        <p class="text-base leading-relaxed">
+          Empresas e comunidades possuem responsabilidades na proteção do meio ambiente. O cumprimento da legislação ambiental, a prevenção da poluição, a transparência e o diálogo aberto fortalecem a confiança em Areia Branca.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="openDetailModal('Deveres das Empresas', '• Cumprir rigorosamente as licenças e leis ambientais.\n• Prevenir poeira, ruídos excessivos e contaminação do solo e da água.\n• Investir em tecnologias limpas e gestão de resíduos.\n• Manter transparência e canais abertos de escuta com os moradores de Areia Branca.', 'Quando a empresa atua com responsabilidade socioambiental, ela protege trabalhadores, vizinhos e o futuro do próprio negócio.')" class="p-4 rounded-2xl bg-white hover:bg-blue-50 border-2 border-azul text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-azul text-sm">🏭 Deveres das Empresas</p>
+            <p class="text-xs text-gray-600 mt-1">Toque para ver as obrigações legais e éticas.</p>
+          </button>
+
+          <button onclick="openDetailModal('Direitos e Papel da Comunidade', '• Direito a um meio ambiente ecologicamente equilibrado e à informação clara.\n• Papel ativo na conservação das ruas, praças, árvores e nascentes.\n• Participação organizada em reuniões, rodas de conversa e conselhos.\n• Comunicar irregularidades aos órgãos ambientais competentes.', 'Uma comunidade informada exerce a cidadania com responsabilidade e fortalece o diálogo construtivo.')" class="p-4 rounded-2xl bg-white hover:bg-green-50 border-2 border-verdeEscuro text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-verdeEscuro text-sm">🏘️ Direitos e Papel da Comunidade</p>
+            <p class="text-xs text-gray-600 mt-1">Toque para conhecer seus direitos e deveres cidadãos.</p>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-verdeEscuro text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Desenvolvimento econômico e preservação ambiental devem caminhar juntos.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 07: PRODUÇÃO MAIS LIMPA ==================== -->
+    <section id="page-7" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs uppercase">Página 07 · Indústria e Serviços</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Produção mais limpa (P+L)</h2>
+        </div>
+
+        <p class="text-sm sm:text-base leading-relaxed">
+          É a aplicação contínua de estratégias preventivas para reduzir riscos às pessoas e ao meio ambiente. Clique nos pilares abaixo para ver exemplos práticos:
+        </p>
+
+        <div class="space-y-2">
+          <button onclick="mostrarExemploPL('Reduzir a geração de resíduos', 'Planejar cortes, embalagens e processos produtivos para evitar sobras desnecessárias desde o início da operação.')" class="w-full text-left p-3 rounded-xl bg-white hover:bg-green-50 border border-verdeClaro font-titulo font-bold text-sm text-verdeEscuro flex justify-between items-center">
+            <span>1. Reduzir a geração de resíduos</span><span>▸</span>
+          </button>
+          <button onclick="mostrarExemploPL('Controlar as emissões de poluentes', 'Instalar filtros em chaminés, realizar umectação de vias internas contra poeira e regular motores regularmente.')" class="w-full text-left p-3 rounded-xl bg-white hover:bg-green-50 border border-verdeClaro font-titulo font-bold text-sm text-verdeEscuro flex justify-between items-center">
+            <span>2. Controlar as emissões de poluentes</span><span>▸</span>
+          </button>
+          <button onclick="mostrarExemploPL('Reaproveitar materiais', 'Reincorporar sobras minerais, água de lavagem tratada e embalagens no próprio ciclo produtivo.')" class="w-full text-left p-3 rounded-xl bg-white hover:bg-green-50 border border-verdeClaro font-titulo font-bold text-sm text-verdeEscuro flex justify-between items-center">
+            <span>3. Reaproveitar materiais</span><span>▸</span>
+          </button>
+          <button onclick="mostrarExemploPL('Evitar desperdícios', 'Corrigir vazamentos hidráulicos, otimizar rotas de transporte e desligar máquinas ociosas.')" class="w-full text-left p-3 rounded-xl bg-white hover:bg-green-50 border border-verdeClaro font-titulo font-bold text-sm text-verdeEscuro flex justify-between items-center">
+            <span>4. Evitar desperdícios</span><span>▸</span>
+          </button>
+          <button onclick="mostrarExemploPL('Adotar tecnologias menos poluentes', 'Substituir equipamentos antigos por máquinas mais silenciosas, econômicas e com menor emissão de carbono.')" class="w-full text-left p-3 rounded-xl bg-white hover:bg-green-50 border border-verdeClaro font-titulo font-bold text-sm text-verdeEscuro flex justify-between items-center">
+            <span>5. Adotar tecnologias menos poluentes</span><span>▸</span>
+          </button>
+        </div>
+
+        <div id="pl-exemplo-box" class="p-4 rounded-2xl bg-white border-l-4 border-azul shadow-sm text-sm">
+          <p class="font-titulo font-bold text-azul">Toque em um dos 5 pilares acima</p>
+          <p class="text-gray-700 mt-1">Veja como empresas e oficinas podem aplicar a Produção Mais Limpa na prática.</p>
+        </div>
+
+        <div class="rounded-2xl bg-azul text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Produzir melhor também significa preservar mais.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 08: ECOEFICIÊNCIA ==================== -->
+    <section id="page-8" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-azul/10 text-azul font-titulo font-bold text-xs uppercase">Página 08 · Fazer Mais com Menos</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Ecoeficiência</h2>
+        </div>
+
+        <p class="text-sm sm:text-base leading-relaxed">
+          Ecoeficiência significa utilizar os recursos naturais de forma inteligente, reduzindo desperdícios, custos e impactos ambientais no dia a dia.
+        </p>
+
+        <!-- Simulador Rápido de Economia Doméstica -->
+        <div class="rounded-2xl bg-white p-4 border border-verdeClaro space-y-3">
+          <p class="font-titulo font-bold text-sm text-verdeEscuro">🧮 Simulador Prático: Quanto você economiza em 1 mês?</p>
+          <div class="space-y-2 text-xs">
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-creme cursor-pointer">
+              <input type="checkbox" class="eco-calc w-4 h-4 accent-verdeEscuro" data-agua="450" data-energia="12" onchange="calcularEcoeficiencia()">
+              <span>Fechar a torneira ao escovar os dentes e ensaboar louça</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-creme cursor-pointer">
+              <input type="checkbox" class="eco-calc w-4 h-4 accent-verdeEscuro" data-agua="600" data-energia="5" onchange="calcularEcoeficiencia()">
+              <span>Reaproveitar água da máquina de lavar para limpar quintal/calçada</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-creme cursor-pointer">
+              <input type="checkbox" class="eco-calc w-4 h-4 accent-verdeEscuro" data-agua="0" data-energia="25" onchange="calcularEcoeficiencia()">
+              <span>Apagar luzes de cômodos vazios e tirar aparelhos da tomada</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-creme cursor-pointer">
+              <input type="checkbox" class="eco-calc w-4 h-4 accent-verdeEscuro" data-agua="150" data-energia="18" onchange="calcularEcoeficiencia()">
+              <span>Valorizar produtos duráveis e evitar descartáveis</span>
+            </label>
+          </div>
+          <div class="p-3 rounded-xl bg-verdeEscuro text-white flex justify-between items-center text-xs sm:text-sm font-titulo font-bold">
+            <span>💧 Água poupada: <span id="eco-agua">0</span> L/mês</span>
+            <span>⚡ Energia: <span id="eco-energia">0</span> kWh/mês</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-4 border-l-4 border-verdeEscuro">
+          <p class="font-titulo font-bold text-sm text-verdeEscuro">“Economizar recursos é preservar a vida.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 09: RESÍDUOS SÓLIDOS E COLETA SELETIVA ==================== -->
+    <section id="page-9" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs uppercase">Página 09 · Os 5 Rs e Separação</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Resíduos sólidos e coleta seletiva</h2>
+        </div>
+
+        <p class="text-sm leading-relaxed">
+          O descarte inadequado entope bueiros, causa alagamentos e contamina rios. Toque nos <strong>5 Rs da Sustentabilidade</strong>:
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="mostrar5R('Repensar', 'Antes de comprar, pergunte: eu realmente preciso disso? Como esse produto foi feito e onde vai parar sua embalagem?')" class="px-3.5 py-2 rounded-xl bg-verdeEscuro text-white font-titulo font-bold text-xs shadow">1. Repensar</button>
+          <button onclick="mostrar5R('Recusar', 'Recuse sacolas plásticas desnecessárias, canudos descartáveis e produtos com excesso de plástico. Leve sua ecobag!')" class="px-3.5 py-2 rounded-xl bg-azul text-white font-titulo font-bold text-xs shadow">2. Recusar</button>
+          <button onclick="mostrar5R('Reduzir', 'Compre em embalagens maiores ou refis, evite o desperdício de alimentos e diminua a quantidade de lixo diário.')" class="px-3.5 py-2 rounded-xl bg-verdeEscuro text-white font-titulo font-bold text-xs shadow">3. Reduzir</button>
+          <button onclick="mostrar5R('Reutilizar', 'Transforme potes de vidro, garrafas, caixas e roupas em novos itens úteis antes de pensar em jogar fora.')" class="px-3.5 py-2 rounded-xl bg-terroso text-white font-titulo font-bold text-xs shadow">4. Reutilizar</button>
+          <button onclick="mostrar5R('Reciclar', 'Separe papel, plástico, metal e vidro limpos e secos dos restos orgânicos para encaminhar à coleta seletiva ou catadores.')" class="px-3.5 py-2 rounded-xl bg-azul text-white font-titulo font-bold text-xs shadow">5. Reciclar</button>
+        </div>
+
+        <div id="box-5r" class="p-3.5 rounded-2xl bg-white border border-verdeClaro text-sm">
+          <p class="font-titulo font-bold text-verdeEscuro">1. Repensar</p>
+          <p class="text-gray-700 mt-1">Antes de comprar, pergunte: eu realmente preciso disso? Como esse produto foi feito e onde vai parar sua embalagem?</p>
+        </div>
+
+        <!-- Guia Rápido das Cores da Coleta Seletiva -->
+        <div class="grid grid-cols-5 gap-1.5 text-center text-[11px] font-titulo font-bold">
+          <div class="p-2 rounded-xl bg-blue-600 text-white">🔵<br>Papel</div>
+          <div class="p-2 rounded-xl bg-red-600 text-white">🔴<br>Plástico</div>
+          <div class="p-2 rounded-xl bg-green-700 text-white">🟢<br>Vidro</div>
+          <div class="p-2 rounded-xl bg-yellow-500 text-gray-900">🟡<br>Metal</div>
+          <div class="p-2 rounded-xl bg-amber-900 text-white">🟤<br>Orgânico</div>
+        </div>
+
+        <div class="rounded-2xl bg-terroso/25 border-l-4 border-amber-900 p-3.5">
+          <p class="font-titulo font-bold text-sm text-amber-950">“Lugar de lixo não é na rua, nos rios ou nos terrenos baldios.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 10: PRESERVAÇÃO DA ÁGUA E RECURSOS NATURAIS ==================== -->
+    <section id="page-10" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-azul/10 text-azul font-titulo font-bold text-xs uppercase">Página 10 · Água é Vida</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Preservação da água e dos recursos naturais</h2>
+        </div>
+
+        <p class="text-base leading-relaxed">
+          Conservar rios, nascentes, vegetação nativa e solo é essencial para garantir água limpa, clima agradável e saúde em Areia Branca.
+        </p>
+
+        <div class="space-y-3">
+          <button onclick="openDetailModal('Proteção de Rios e Nascentes', 'A vegetação ao redor dos rios (mata ciliar) funciona como uma esponja natural que filtra a água e evita o assoreamento. Nunca jogue lixo, entulho ou esgoto perto de córregos.', 'Proteger as nascentes hoje garante o abastecimento das famílias amanhã.')" class="w-full p-4 rounded-2xl bg-white hover:bg-blue-50 border border-azul/30 text-left flex items-center justify-between shadow-sm transition">
+            <div>
+              <p class="font-titulo font-bold text-azul text-sm">🏞️ Proteção de rios e nascentes</p>
+              <p class="text-xs text-gray-600">Toque para saber como cuidar da mata ciliar e das águas.</p>
+            </div>
+            <span class="text-azul font-bold text-lg">+</span>
+          </button>
+
+          <button onclick="openDetailModal('Prevenção da Contaminação do Solo e da Água', '• Nunca despeje óleo de cozinha usado na pia ou no quintal (1 litro de óleo contamina milhares de litros de água!). Armazene em garrafa PET e entregue para reciclagem.\n• Evite queimadas urbanas e descarte de produtos químicos no solo.', 'Pequenos cuidados domésticos evitam grandes danos ambientais.')" class="w-full p-4 rounded-2xl bg-white hover:bg-green-50 border border-verdeClaro text-left flex items-center justify-between shadow-sm transition">
+            <div>
+              <p class="font-titulo font-bold text-verdeEscuro text-sm">🛡️ Prevenção da contaminação</p>
+              <p class="text-xs text-gray-600">Toque para ver cuidados com óleo, solo e áreas verdes.</p>
+            </div>
+            <span class="text-verdeEscuro font-bold text-lg">+</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-azul text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Sem água limpa, não existe qualidade de vida.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 11: MARKETING VERDE E CERTIFICAÇÕES ==================== -->
+    <section id="page-11" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs uppercase">Página 11 · Transparência e Selos</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Marketing verde e certificações ambientais</h2>
+        </div>
+
+        <p class="text-sm sm:text-base leading-relaxed">
+          O marketing verde responsável comunica ações ambientais reais, éticas e comprovadas. Toque em cada certificação para conhecer sua finalidade específica:
+        </p>
+
+        <div class="grid grid-cols-1 gap-3">
+          <button onclick="openDetailModal('Certificação ISO 14001', 'Finalidade: Norma internacional que estabelece requisitos para um Sistema de Gestão Ambiental (SGA). Comprova que a empresa identifica seus impactos, cumpre a legislação e busca melhoria contínua.', 'A ISO 14001 exige auditorias periódicas e comprometimento real da organização.')" class="p-4 rounded-2xl bg-white hover:bg-green-50 border-2 border-verdeEscuro text-left shadow-sm transition flex items-center justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-verdeEscuro text-white font-titulo font-bold text-xs mb-1">ISO 14001</span>
+              <p class="font-titulo font-bold text-sm text-gray-800">Sistema de Gestão Ambiental</p>
+            </div>
+            <span class="text-xs font-titulo font-bold text-verdeEscuro">Explicar →</span>
+          </button>
+
+          <button onclick="openDetailModal('Certificação FSC (Conselho de Manejo Florestal)', 'Finalidade: Garante que a madeira, o papel, o papelão e outros produtos florestais vêm de florestas manejadas de forma ambientalmente adequada, socialmente benéfica e economicamente viável.', 'Ajuda a combater o desmatamento ilegal na cadeia produtiva.')" class="p-4 rounded-2xl bg-white hover:bg-green-50 border-2 border-verdeClaro text-left shadow-sm transition flex items-center justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-green-700 text-white font-titulo font-bold text-xs mb-1">SELO FSC</span>
+              <p class="font-titulo font-bold text-sm text-gray-800">Manejo Florestal Responsável</p>
+            </div>
+            <span class="text-xs font-titulo font-bold text-verdeEscuro">Explicar →</span>
+          </button>
+
+          <button onclick="openDetailModal('Selo Procel de Economia de Energia', 'Finalidade: Indica ao consumidor os eletrodomésticos, lâmpadas e equipamentos que apresentam os melhores níveis de eficiência energética, consumindo menos eletricidade.', 'Economiza na conta de luz e reduz a pressão sobre recursos hídricos e energéticos.')" class="p-4 rounded-2xl bg-white hover:bg-blue-50 border-2 border-azul text-left shadow-sm transition flex items-center justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-azul text-white font-titulo font-bold text-xs mb-1">SELO PROCEL</span>
+              <p class="font-titulo font-bold text-sm text-gray-800">Eficiência Energética</p>
+            </div>
+            <span class="text-xs font-titulo font-bold text-azul">Explicar →</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-verdeEscuro text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Sustentabilidade precisa de compromisso e comprovação.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 12: GREENWASHING ==================== -->
+    <section id="page-12" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-terroso/25 text-amber-950 font-titulo font-bold text-xs uppercase">Página 12 · Olhar Crítico</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Greenwashing: nem tudo que parece verde é sustentável</h2>
+        </div>
+
+        <p class="text-sm sm:text-base leading-relaxed">
+          <strong>Greenwashing</strong> (ou <em>maquiagem verde</em>) ocorre quando uma organização divulga alegações ambientais enganosas, exageradas ou sem comprovação.
+        </p>
+
+        <!-- Mini-Quiz Interativo -->
+        <div class="rounded-2xl bg-white p-4 border-2 border-azul/30 space-y-3">
+          <p class="font-titulo font-bold text-sm text-azul">🔎 Mini-Quiz: Você sabe identificar Greenwashing?</p>
+          <p class="text-xs text-gray-700">Uma embalagem traz apenas uma folha verde desenhada e a frase <em>“Produto 100% amigo da natureza”</em>, sem nenhum selo oficial ou explicação técnica. Isso é confiável?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="responderQuizGW(false)" class="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-red-100 font-titulo font-bold text-xs text-gray-800 border border-gray-300">Sim, é sustentável</button>
+            <button onclick="responderQuizGW(true)" class="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-green-100 font-titulo font-bold text-xs text-gray-800 border border-gray-300">Não, é alerta de Greenwashing!</button>
+          </div>
+          <div id="quiz-gw-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+        </div>
+
+        <!-- As 3 Perguntas-Chave -->
+        <div class="rounded-2xl bg-white p-4 border border-gray-200 space-y-2 text-xs sm:text-sm">
+          <p class="font-titulo font-bold text-verdeEscuro">3 Perguntas que a comunidade deve fazer:</p>
+          <p><strong>1.</strong> Existem evidências e dados reais das ações ambientais?</p>
+          <p><strong>2.</strong> As informações são transparentes e acessíveis?</p>
+          <p><strong>3.</strong> As promessas correspondem às práticas no dia a dia?</p>
+        </div>
+
+        <div class="rounded-2xl bg-amber-900 text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Não basta parecer sustentável. É preciso agir de forma sustentável.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 13: ECOINOVAÇÃO ==================== -->
+    <section id="page-13" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro/10 text-verdeEscuro font-titulo font-bold text-xs uppercase">Página 13 · Soluções Criativas</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Ecoinovação: soluções para nossa comunidade</h2>
+        </div>
+
+        <p class="text-sm leading-relaxed">
+          Toque em cada solução sustentável para descobrir como podemos implantá-la coletivamente em Areia Branca:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="openDetailModal('Hortas Comunitárias', 'Como fazer: Aproveitar terrenos ociosos, escolas ou associações para cultivar hortaliças, temperos e ervas medicinais sem agrotóxicos.', 'Benefício: Segurança alimentar, integração entre vizinhos e áreas verdes bem cuidadas.')" class="p-3.5 rounded-2xl bg-white hover:bg-green-50 border border-verdeClaro text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-sm text-verdeEscuro">🥬 Hortas comunitárias</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">Toque para ver como iniciar</p>
+          </button>
+
+          <button onclick="openDetailModal('Compostagem Doméstica', 'Como fazer: Separar cascas de frutas, legumes, borra de café e folhas secas em uma composteira caseira para produzir adubo orgânico rico.', 'Benefício: Reduz em até 50% o lixo enviado aos aterros e aduba plantas e hortas.')" class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-terroso text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-sm text-amber-900">🍂 Compostagem doméstica</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">Toque para ver como iniciar</p>
+          </button>
+
+          <button onclick="openDetailModal('Captação da Água da Chuva', 'Como fazer: Instalar calhas e reservatórios fechados (cisternas simples com tela contra mosquitos) para coletar água da chuva dos telhados.', 'Benefício: Uso ideal para lavar quintais, calçadas e regar plantas sem gastar água tratada.')" class="p-3.5 rounded-2xl bg-white hover:bg-blue-50 border border-azul/40 text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-sm text-azul">🌧️ Captação da água da chuva</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">Toque para ver como iniciar</p>
+          </button>
+
+          <button onclick="openDetailModal('Oficinas de Reaproveitamento', 'Como fazer: Reunir artesãos, jovens e moradores para transformar garrafas PET, pneus, paletes e tecidos em móveis, vasos e utilidades.', 'Benefício: Gera criatividade, reduz resíduos e fortalece a renda local.')" class="p-3.5 rounded-2xl bg-white hover:bg-green-50 border border-verdeClaro text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-sm text-verdeEscuro">♻️ Oficinas de reaproveitamento</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">Toque para ver como iniciar</p>
+          </button>
+
+          <button onclick="openDetailModal('Empreendedorismo Sustentável', 'Como fazer: Apoiar pequenos negócios locais que trabalham com reciclagem, sabão ecológico a partir de óleo usado, mudas e serviços sustentáveis.', 'Benefício: Mantém a renda circulando dentro de Areia Branca com impacto positivo.')" class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-terroso text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-sm text-amber-900">🚀 Empreendedorismo sustentável</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">Toque para ver como iniciar</p>
+          </button>
+
+          <button onclick="openDetailModal('Campanhas de Educação Ambiental', 'Como fazer: Compartilhar esta cartilha digital nos grupos de WhatsApp, realizar mutirões e conversar nas escolas e associações.', 'Benefício: Multiplica o conhecimento com custo zero e alcance imediato.')" class="p-3.5 rounded-2xl bg-white hover:bg-blue-50 border border-azul/40 text-left shadow-sm transition">
+            <p class="font-titulo font-bold text-sm text-azul">📢 Campanhas educativas</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">Toque para ver como iniciar</p>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-verdeEscuro text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Inovar também é encontrar soluções simples para problemas coletivos.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 14: PARTICIPAÇÃO COMUNITÁRIA ==================== -->
+    <section id="page-14" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-azul/10 text-azul font-titulo font-bold text-xs uppercase">Página 14 · Cidadania Ativa</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Participação comunitária e cidadania ambiental</h2>
+        </div>
+
+        <p class="text-base leading-relaxed">
+          O protagonismo dos moradores transforma a realidade local por meio de <strong>rodas de conversa</strong>, <strong>oficinas</strong>, <strong>mapeamento participativo</strong> dos problemas ambientais e diálogo contínuo com empresas e órgãos públicos.
+        </p>
+
+        <button onclick="toggleAccordion('acc-p14')" class="w-full p-4 rounded-2xl bg-azul hover:bg-blue-700 text-white font-titulo font-bold text-sm sm:text-base shadow transition flex items-center justify-between">
+          <span>🏛️ Canais e Passos para Participar</span>
+          <span id="icon-acc-p14" class="text-xl">+</span>
+        </button>
+
+        <div id="acc-p14" class="accordion-content bg-white rounded-b-2xl border-x border-b border-azul/20 px-4">
+          <div class="py-4 space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-creme">
+              <p class="font-titulo font-bold text-verdeEscuro">1. Organização Comunitária</p>
+              <p class="text-xs mt-1">Participe das reuniões da Associação de Moradores de Areia Branca e ajude a mapear pontos críticos de lixo, poeira ou áreas para plantio.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-creme">
+              <p class="font-titulo font-bold text-azul">2. Órgãos Públicos e Fiscalização</p>
+              <p class="text-xs mt-1">• <strong>Secretaria Municipal de Meio Ambiente (Lauro de Freitas):</strong> licenciamento local, podas, poluição sonora e denúncias ambientais.<br>• <strong>INEMA (Instituto do Meio Ambiente e Recursos Hídricos – BA):</strong> fiscalização estadual e monitoramento ambiental (Disque Denúncia Ambiental: 0800 071 1400).<br>• <strong>Defesa Civil (199):</strong> emergências, risco de deslizamentos e alagamentos.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-creme">
+              <p class="font-titulo font-bold text-amber-900">3. Diálogo com Empresas Locais</p>
+              <p class="text-xs mt-1">Apresentar demandas de forma organizada, solicitando transparência e medidas preventivas para a vizinhança.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-verdeEscuro text-white p-4">
+          <p class="font-titulo font-bold text-sm">“Uma comunidade informada e organizada transforma seu território.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 15: MEU COMPROMISSO COM O MEIO AMBIENTE ==================== -->
+    <section id="page-15" class="page-section">
+      <div class="rounded-3xl bg-creme p-5 sm:p-7 shadow-lg border border-terroso/30 space-y-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeEscuro text-white font-titulo font-bold text-xs uppercase">Página 15 · Atividade Interativa</span>
+          <h2 class="text-2xl font-extrabold text-verdeEscuro mt-2">Meu compromisso com o meio ambiente</h2>
+          <p class="text-xs sm:text-sm text-gray-700 mt-1">Eu faço parte da transformação! Marque os compromissos que você assume hoje:</p>
+        </div>
+
+        <!-- Contador Dinâmico -->
+        <div class="rounded-2xl bg-verdeEscuro text-white p-3.5 shadow">
+          <div class="flex justify-between items-center font-titulo font-bold text-sm mb-2">
+            <span>Meu compromisso com Areia Branca</span>
+            <span id="compromisso-counter" class="px-2.5 py-0.5 rounded-full bg-verdeClaro text-verdeEscuro text-xs">Compromissos assumidos: 0 de 10</span>
+          </div>
+          <div class="w-full h-2.5 bg-black/30 rounded-full overflow-hidden">
+            <div id="compromisso-bar" class="h-full bg-verdeClaro transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Checklist dos 10 Compromissos -->
+        <div class="rounded-2xl bg-white p-3 sm:p-4 border border-gray-200 space-y-2 text-xs sm:text-sm" id="checklist-compromissos">
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>1.</strong> Economizar água.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>2.</strong> Reduzir o consumo de energia elétrica.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>3.</strong> Separar corretamente os resíduos.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>4.</strong> Não jogar lixo nas ruas e nos rios.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>5.</strong> Preservar as árvores e áreas verdes.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>6.</strong> Participar das ações ambientais da comunidade.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>7.</strong> Incentivar minha família a adotar práticas sustentáveis.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>8.</strong> Comunicar possíveis irregularidades ambientais aos órgãos competentes.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>9.</strong> Valorizar o empreendedorismo sustentável local.</span>
+          </label>
+          <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-creme cursor-pointer transition">
+            <input type="checkbox" class="comp-check w-5 h-5 mt-0.5 accent-verdeEscuro rounded" onchange="atualizarCompromissos()">
+            <span><strong>10.</strong> Compartilhar conhecimentos sobre educação ambiental.</span>
+          </label>
+        </div>
+
+        <!-- Certificado Digital Dinâmico -->
+        <div id="certificado-box" class="hidden rounded-2xl bg-gradient-to-br from-verdeEscuro to-emerald-800 text-white p-4 border-2 border-verdeClaro shadow-md text-center space-y-2">
+          <div class="text-3xl">🏅</div>
+          <p class="font-titulo font-extrabold text-base text-verdeClaro">GUARDIÃO(Ã) DE AREIA BRANCA!</p>
+          <p class="text-xs leading-relaxed">“Eu me comprometo a cuidar da minha comunidade e contribuir para um futuro sustentável.”</p>
+        </div>
+
+        <!-- Botões de Ação WhatsApp / Copiar -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="compartilharCompromissoWhatsApp()" class="py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-green-600 text-white font-titulo font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+            <span>📲 Enviar Compromisso no WhatsApp</span>
+          </button>
+          <button onclick="copiarCompromisso()" class="py-3 px-4 rounded-2xl bg-azul hover:bg-blue-700 text-white font-titulo font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+            <span>📋 Copiar Texto do Compromisso</span>
+          </button>
+        </div>
+
+        <p class="text-center font-titulo font-bold text-xs text-verdeEscuro">
+          O meio ambiente é nossa casa. Cuidar dele é nosso dever!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 16: CONTRACAPA ==================== -->
+    <section id="page-16" class="page-section">
+      <div class="rounded-3xl bg-verdeEscuro text-white p-6 sm:p-8 shadow-xl border-4 border-verdeClaro/40 flex flex-col justify-between min-h-[76vh] space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-verdeClaro text-verdeEscuro font-titulo font-extrabold text-xs uppercase tracking-wider mb-3">
+            Areia Branca Sustentável
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight text-white">
+            Preservar hoje para transformar o amanhã.
+          </h2>
+        </div>
+
+        <!-- Ilustração Horizonte Verde e Estrada rumo ao Futuro Sustentável -->
+        <div class="rounded-2xl overflow-hidden border-2 border-verdeClaro shadow-md bg-creme">
+          <svg viewBox="0 0 400 165" class="w-full h-auto block" role="img" aria-label="Horizonte verde e estrada rumo ao futuro sustentável de Areia Branca">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1976D2"/>
+                <stop offset="100%" stop-color="#BBDEFB"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#skyGrad)"/>
+            <!-- Sol nascente no horizonte -->
+            <circle cx="200" cy="88" r="24" fill="#FFF176"/>
+            <!-- Nuvens -->
+            <path d="M60 35 Q72 22 88 28 Q102 20 114 30 Q124 32 122 42 L62 42 Z" fill="#FFFFFF" opacity="0.85"/>
+            <path d="M285 42 Q295 30 310 35 Q322 28 334 38 L285 45 Z" fill="#FFFFFF" opacity="0.8"/>
+            <!-- Montes verdes -->
+            <path d="M0 95 Q100 68 200 88 Q300 68 400 95 L400 165 L0 165 Z" fill="#2E7D32"/>
+            <path d="M0 108 Q90 85 185 102 Q295 82 400 106 L400 165 L0 165 Z" fill="#1B5E20"/>
+            <!-- Estrada em perspectiva rumo ao horizonte -->
+            <polygon points="193,92 207,92 275,165 125,165" fill="#455A64"/>
+            <line x1="200" y1="94" x2="200" y2="165" stroke="#FFD54F" stroke-width="2.5" stroke-dasharray="8,6"/>
+            <!-- Árvores laterais -->
+            <circle cx="75" cy="118" r="16" fill="#81C784"/>
+            <circle cx="105" cy="128" r="14" fill="#4CAF50"/>
+            <circle cx="325" cy="118" r="16" fill="#81C784"/>
+            <circle cx="295" cy="128" r="14" fill="#4CAF50"/>
+          </svg>
+        </div>
+
+        <!-- Frase Principal em Destaque -->
+        <div class="rounded-2xl bg-white text-gray-900 p-4 sm:p-5 border-l-8 border-azul shadow-md">
+          <p class="font-titulo font-extrabold text-sm sm:text-base text-verdeEscuro leading-relaxed">
+            “Conscientizar para transformar: unir comunidade, trabalhadores e empresas na construção de uma Areia Branca mais sustentável, saudável e ambientalmente responsável.”
+          </p>
+        </div>
+
+        <!-- Convite Inspirador -->
+        <p class="text-sm text-creme leading-relaxed">
+          <strong>Viva Areia Branca com consciência ambiental!</strong> Cada árvore cuidada, cada rua limpa e cada gesto de diálogo fortalece o orgulho de pertencer à nossa terra. Nossa terra, nossa gente, nossa responsabilidade.
+        </p>
+
+        <!-- Quadro Inferior de Compartilhamento Direto no WhatsApp -->
+        <div class="rounded-2xl bg-creme text-gray-900 p-4 border-2 border-verdeClaro space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#25D366] text-white flex items-center justify-center font-titulo font-extrabold text-xl shrink-0 shadow">
+              📲
+            </div>
+            <div>
+              <p class="font-titulo font-extrabold text-sm text-verdeEscuro">Compartilhe esta cartilha nos grupos de Areia Branca!</p>
+              <p class="text-xs text-gray-700">Ajude a espalhar educação ambiental para vizinhos, familiares e amigos.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="compartilharCartilhaWhatsApp()" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-green-600 text-white font-titulo font-bold text-xs sm:text-sm shadow transition">
+              Compartilhar no WhatsApp
+            </button>
+            <button onclick="goToPage(1)" class="py-3 px-4 rounded-xl bg-verdeEscuro hover:bg-green-900 text-white font-titulo font-bold text-xs sm:text-sm transition">
+              ↺ Voltar ao Início
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra Inferior Fixa de Navegação entre Páginas -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 shadow-lg">
+    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <button id="btn-prev" onclick="prevPage()" class="flex-1 py-3 px-4 rounded-2xl bg-creme hover:bg-terroso/25 disabled:opacity-40 text-verdeEscuro font-titulo font-bold text-sm transition flex items-center justify-center gap-1.5">
+        <span>← Anterior</span>
+      </button>
+
+      <button onclick="toggleMenuModal()" class="px-4 py-3 rounded-2xl bg-verdeEscuro/10 text-verdeEscuro font-titulo font-extrabold text-xs sm:text-sm">
+        <span id="nav-counter">1 / 16</span>
+      </button>
+
+      <button id="btn-next" onclick="nextPage()" class="flex-1 py-3 px-4 rounded-2xl bg-verdeEscuro hover:bg-green-900 disabled:opacity-40 text-white font-titulo font-bold text-sm transition flex items-center justify-center gap-1.5">
+        <span>Próximo →</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal de Índice Rápido das 16 Páginas -->
+  <div id="menu-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-creme w-full max-w-md rounded-3xl p-5 shadow-2xl max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-terroso/30">
+        <h3 class="font-titulo font-extrabold text-lg text-verdeEscuro">Índice da Cartilha (16 Páginas)</h3>
+        <button onclick="toggleMenuModal()" class="w-9 h-9 rounded-full bg-white text-gray-700 font-bold text-lg shadow">✕</button>
+      </div>
+      <div id="menu-list" class="overflow-y-auto py-3 space-y-1.5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Explicações / Detalhes Interativos -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-t-8 border-verdeEscuro space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="detail-modal-title" class="font-titulo font-extrabold text-lg text-verdeEscuro">Título</h3>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-creme text-gray-700 font-bold shrink-0">✕</button>
+      </div>
+      <div id="detail-modal-body" class="text-sm text-gray-800 leading-relaxed whitespace-pre-line bg-creme p-4 rounded-2xl"></div>
+      <p id="detail-modal-footer" class="text-xs font-semibold text-azul"></p>
+      <button onclick="closeDetailModal()" class="w-full py-3 rounded-2xl bg-verdeEscuro text-white font-titulo font-bold text-sm">Entendi!</button>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação (Substitui alert()) -->
+  <div id="toast-msg" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-gray-900 text-white font-titulo font-bold text-xs shadow-xl"></div>
+
+  <script>
+    const pageTitles = [
+      "01. Capa — Areia Branca Sustentável",
+      "02. Apresentação",
+      "03. Conhecendo nosso território",
+      "04. Conhecendo os desafios ambientais",
+      "05. O que é sustentabilidade?",
+      "06. Responsabilidade socioambiental",
+      "07. Produção mais limpa",
+      "08. Ecoeficiência: fazer mais com menos",
+      "09. Resíduos sólidos e coleta seletiva",
+      "10. Preservação da água e recursos naturais",
+      "11. Marketing verde e certificações",
+      "12. Greenwashing: olho vivo!",
+      "13. Ecoinovação: soluções locais",
+      "14. Participação comunitária e cidadania",
+      "15. Meu compromisso com o meio ambiente",
+      "16. Contracapa — Fechamento de Impacto"
+    ];
+
+    let currentPage = 1;
+    const totalPages = 16;
+
+    function renderMenu() {
+      const list = document.getElementById('menu-list');
+      list.innerHTML = '';
+      pageTitles.forEach((title, idx) => {
+        const pageNum = idx + 1;
+        const isCurrent = pageNum === currentPage;
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-3.5 py-2.5 rounded-xl font-titulo font-bold text-xs transition ${
+          isCurrent ? 'bg-verdeEscuro text-white' : 'bg-white hover:bg-verdeClaro/30 text-gray-800'
+        }`;
+        btn.textContent = title;
+        btn.onclick = () => {
+          goToPage(pageNum);
+          toggleMenuModal();
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function goToPage(num) {
+      if (num < 1 || num > totalPages) return;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`page-${num}`);
+      if (target) target.classList.add('active');
+
+      currentPage = num;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Atualiza indicadores e barra de progresso
+      const pct = (currentPage / totalPages) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-page-indicator').textContent = `Página ${currentPage} de ${totalPages} · ${pageTitles[currentPage - 1].replace(/^\d+\.\s*/, '')}`;
+      document.getElementById('nav-counter').textContent = `${currentPage} / ${totalPages}`;
+
+      document.getElementById('btn-prev').disabled = currentPage === 1;
+      document.getElementById('btn-next').disabled = currentPage === totalPages;
+      renderMenu();
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) goToPage(currentPage + 1);
+    }
+
+    function prevPage() {
+      if (currentPage > 1) goToPage(currentPage - 1);
+    }
+
+    function toggleMenuModal() {
+      const modal = document.getElementById('menu-modal');
+      modal.classList.toggle('hidden');
+      renderMenu();
+    }
+
+    function openDetailModal(title, body, footer = '') {
+      document.getElementById('detail-modal-title').textContent = title;
+      document.getElementById('detail-modal-body').textContent = body;
+      document.getElementById('detail-modal-footer').textContent = footer;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById(`icon-${id}`);
+      el.classList.toggle('open');
+      if (icon) icon.textContent = el.classList.contains('open') ? '−' : '+';
+    }
+
+    // Página 03: Adicionar reflexão local
+    function adicionarReflexao() {
+      const input = document.getElementById('input-reflexao-p3');
+      const texto = input.value.trim();
+      if (!texto) {
+        showToast('Digite uma mensagem antes de publicar!');
+        return;
+      }
+      const ul = document.getElementById('lista-reflexoes-p3');
+      const li = document.createElement('li');
+      li.className = 'p-2.5 rounded-xl bg-green-50 border-l-4 border-verdeEscuro';
+      li.innerHTML = `✨ “${escapeHtml(texto)}” — <em>Você, agora</em>`;
+      ul.prepend(li);
+      input.value = '';
+      showToast('Sua reflexão foi adicionada ao mural!');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Página 05: Dimensões da Sustentabilidade
+    function selecionarDimensao(tipo) {
+      const box = document.getElementById('box-dimensao');
+      const btns = {
+        ambiental: document.getElementById('btn-dim-ambiental'),
+        social: document.getElementById('btn-dim-social'),
+        economica: document.getElementById('btn-dim-economica')
+      };
+
+      // Reset visual
+      btns.ambiental.className = 'p-3 rounded-2xl bg-white text-verdeEscuro border border-verdeEscuro font-titulo font-bold text-xs sm:text-sm text-center transition';
+      btns.social.className = 'p-3 rounded-2xl bg-white text-azul border border-azul font-titulo font-bold text-xs sm:text-sm text-center transition';
+      btns.economica.className = 'p-3 rounded-2xl bg-white text-amber-900 border border-terroso font-titulo font-bold text-xs sm:text-sm text-center transition';
+
+      if (tipo === 'ambiental') {
+        btns.ambiental.className = 'p-3 rounded-2xl bg-verdeEscuro text-white font-titulo font-bold text-xs sm:text-sm text-center shadow transition';
+        box.className = 'mt-3 p-4 rounded-2xl bg-white border-l-4 border-verdeEscuro shadow-sm text-sm';
+        box.innerHTML = '<p class="font-titulo font-bold text-verdeEscuro">Dimensão Ambiental: Preservar a natureza</p><p class="mt-1 text-gray-700">Proteger nascentes, árvores, solo e qualidade do ar, evitando o desperdício de recursos naturais e a poluição.</p>';
+      } else if (tipo === 'social') {
+        btns.social.className = 'p-3 rounded-2xl bg-azul text-white font-titulo font-bold text-xs sm:text-sm text-center shadow transition';
+        box.className = 'mt-3 p-4 rounded-2xl bg-white border-l-4 border-azul shadow-sm text-sm';
+        box.innerHTML = '<p class="font-titulo font-bold text-azul">Dimensão Social: Promover qualidade de vida</p><p class="mt-1 text-gray-700">Garantir saúde, educação, segurança, respeito aos moradores e participação comunitária justa.</p>';
+      } else {
+        btns.economica.className = 'p-3 rounded-2xl bg-amber-800 text-white font-titulo font-bold text-xs sm:text-sm text-center shadow transition';
+        box.className = 'mt-3 p-4 rounded-2xl bg-white border-l-4 border-terroso shadow-sm text-sm';
+        box.innerHTML = '<p class="font-titulo font-bold text-amber-900">Dimensão Econômica: Desenvolver atividades responsáveis</p><p class="mt-1 text-gray-700">Gerar emprego, renda e empreendedorismo local sem destruir os recursos naturais do território.</p>';
+      }
+    }
+
+    // Página 07: Produção Mais Limpa
+    function mostrarExemploPL(titulo, desc) {
+      const box = document.getElementById('pl-exemplo-box');
+      box.innerHTML = `<p class="font-titulo font-bold text-verdeEscuro">✅ ${titulo}</p><p class="text-gray-700 mt-1">${desc}</p>`;
+    }
+
+    // Página 08: Simulador Ecoeficiência
+    function calcularEcoeficiencia() {
+      let agua = 0;
+      let energia = 0;
+      document.querySelectorAll('.eco-calc:checked').forEach(cb => {
+        agua += parseInt(cb.dataset.agua || '0', 10);
+        energia += parseInt(cb.dataset.energia || '0', 10);
+      });
+      document.getElementById('eco-agua').textContent = agua.toLocaleString('pt-BR');
+      document.getElementById('eco-energia').textContent = energia.toLocaleString('pt-BR');
+    }
+
+    // Página 09: 5 Rs
+    function mostrar5R(titulo, texto) {
+      const box = document.getElementById('box-5r');
+      box.innerHTML = `<p class="font-titulo font-bold text-verdeEscuro">${titulo}</p><p class="text-gray-700 mt-1">${texto}</p>`;
+    }
+
+    // Página 12: Mini-quiz Greenwashing
+    function responderQuizGW(correto) {
+      const fb = document.getElementById('quiz-gw-feedback');
+      fb.classList.remove('hidden', 'bg-green-100', 'text-green-900', 'bg-red-100', 'text-red-900');
+      if (correto) {
+        fb.classList.add('bg-green-100', 'text-green-900');
+        fb.textContent = '🎉 Acertou! Frases vagas como “100% amigo da natureza” sem selo oficial ou dados comprovados são sinais clássicos de Greenwashing.';
+      } else {
+        fb.classList.add('bg-red-100', 'text-red-900');
+        fb.textContent = '⚠️ Cuidado! Apenas desenhar uma folha verde não garante sustentabilidade. Sempre procure selos confiáveis e informações transparentes.';
+      }
+    }
+
+    // Página 15: Checklist de Compromissos
+    function atualizarCompromissos() {
+      const checks = document.querySelectorAll('.comp-check');
+      const marcados = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('compromisso-counter').textContent = `Compromissos assumidos: ${marcados} de 10`;
+      document.getElementById('compromisso-bar').style.width = `${marcados * 10}%`;
+
+      const cert = document.getElementById('certificado-box');
+      if (marcados === 10) {
+        cert.classList.remove('hidden');
+        showToast('Parabéns! Você assumiu todos os 10 compromissos!');
+      } else {
+        cert.classList.add('hidden');
+      }
+    }
+
+    function gerarTextoCompromisso() {
+      const checks = document.querySelectorAll('.comp-check');
+      const selecionados = [];
+      checks.forEach(c => {
+        if (c.checked) selecionados.push('✅ ' + c.nextElementSibling.textContent.trim());
+      });
+      const qtd = selecionados.length;
+      const lista = qtd > 0 ? selecionados.join('\n') : '🌱 Estou começando minha jornada sustentável em Areia Branca!';
+      return `🌿 *AREIA BRANCA SUSTENTÁVEL* 🌿\nAssumi *${qtd} de 10* compromissos ambientais pela nossa comunidade:\n\n${lista}\n\n_Preservar hoje para transformar o amanhã!_`;
+    }
+
+    function compartilharCompromissoWhatsApp() {
+      const texto = encodeURIComponent(gerarTextoCompromisso());
+      window.open(`https://api.whatsapp.com/send?text=${texto}`, '_blank');
+    }
+
+    function copiarCompromisso() {
+      const texto = gerarTextoCompromisso();
+      const temp = document.createElement('textarea');
+      temp.value = texto;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Compromisso copiado! Cole no WhatsApp para compartilhar.');
+    }
+
+    function compartilharCartilhaWhatsApp() {
+      const msg = encodeURIComponent(
+        '🌿 *AREIA BRANCA SUSTENTÁVEL* 🌿\n' +
+        'Preservar hoje para transformar o amanhã.\n\n' +
+        '“Conscientizar para transformar: unir comunidade, trabalhadores e empresas na construção de uma Areia Branca mais sustentável, saudável e ambientalmente responsável.”\n\n' +
+        'Compartilhe educação ambiental nos grupos de Areia Branca! 💚'
+      );
+      window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Suporte a deslize (swipe) em telas touch
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) {
+        if (diff < 0) nextPage();
+        else prevPage();
+      }
+    }, { passive: true });
+
+    // Inicialização
+    goToPage(1);
+  </script>
+</body>
+</html>
